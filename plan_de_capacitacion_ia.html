@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capacitación IA para Docentes</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        secondary: '#0891b2', // Cyan 600
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for aesthetic enhancements */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            color: #334155; /* slate-700 */
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #1d4ed8, #0891b2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+        .step-circle {
+            transition: all 0.3s ease;
+        }
+        .step-card:hover .step-circle {
+            transform: scale(1.1);
+            background-color: #1d4ed8;
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <a href="index.html" style="position:fixed;top:18px;left:18px;z-index:60;background:#2563eb;color:#fff;padding:9px 16px;border-radius:100px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.25);display:inline-flex;align-items:center;gap:8px;">
+        <i class="fa-solid fa-arrow-left"></i> Inicio
+    </a>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-600 to-secondary flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <span class="font-bold text-xl text-slate-800 tracking-tight">Educa<span class="text-primary-600">IA</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#modulos" class="text-slate-600 hover:text-primary-600 font-medium transition">Módulos</a>
+                    <a href="#metodologia" class="text-slate-600 hover:text-primary-600 font-medium transition">Metodología</a>
+                    <a href="#abc" class="text-slate-600 hover:text-primary-600 font-medium transition">El ABC de la IA</a>
+                    <a href="#herramientas" class="text-slate-600 hover:text-primary-600 font-medium transition">Herramientas</a>
+                    <a href="#laboratorios" class="text-slate-600 hover:text-primary-600 font-medium transition">Laboratorios</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden relative">
+        <!-- Background Elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-primary-100 opacity-50 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-cyan-100 opacity-50 blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col items-center text-center max-w-4xl mx-auto">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-primary-50 text-primary-700 font-semibold text-sm mb-6 border border-primary-100">
+                    <i class="fa-solid fa-calendar-check mr-2"></i>Programa de 120 minutos por sesión
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-tight">
+                    Transformando la <br class="hidden lg:block" />
+                    <span class="gradient-text">Educación con IA</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 mb-8">
+                    Bienvenido al Plan de Capacitación: Inteligencia Artificial para la Transformación Educativa. Diseñado para llevar tu práctica docente al siguiente nivel con metodologías dinámicas y adaptables al aula peruana.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#modulos" class="px-8 py-4 bg-primary-600 text-white rounded-xl font-semibold shadow-lg hover:bg-primary-700 hover:shadow-xl transition-all transform hover:-translate-y-1">
+                        Explorar Módulos
+                    </a>
+                    <a href="#laboratorios" class="px-8 py-4 bg-white text-primary-700 border border-primary-200 rounded-xl font-semibold shadow-sm hover:bg-primary-50 transition-all">
+                        Ver Laboratorios
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Módulos Estratégicos -->
+    <section id="modulos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Módulos Estratégicos</h2>
+                <div class="h-1 w-20 bg-primary-600 mx-auto rounded-full mb-6"></div>
+                <p class="text-lg text-slate-600">Nuestra capacitación se divide en cinco módulos clave diseñados para cubrir desde los conceptos básicos hasta la planificación avanzada.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Modulo 1 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Módulo 1: Fundamentos y Ecosistemas</h3>
+                    <p class="text-slate-600 mb-4">Introducción a los Modelos de Lenguaje Grande (LLMs).</p>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Gemini</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Grok</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Google AI Studio</li>
+                    </ul>
+                </div>
+
+                <!-- Modulo 2 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Módulo 2: Creatividad Visual</h3>
+                    <p class="text-slate-600 mb-4">Generación de recursos multimedia atractivos.</p>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Canva Pro</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Napkin AI</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Mixboard</li>
+                    </ul>
+                </div>
+
+                <!-- Modulo 3 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Módulo 3: Productividad</h3>
+                    <p class="text-slate-600 mb-4">Herramientas especializadas para optimizar el tiempo docente.</p>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Comet</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Highlight</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Khanmigo</li>
+                    </ul>
+                </div>
+
+                <!-- Modulo 4 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Módulo 4: Gestión de Datos</h3>
+                    <p class="text-slate-600 mb-4">Manejo de evidencias y analítica del aprendizaje.</p>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Looker Studio</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Google Forms</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Class Dojo</li>
+                    </ul>
+                </div>
+
+                <!-- Modulo 5 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 md:col-span-2 lg:col-span-1">
+                    <div class="w-14 h-14 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Módulo 5: Planificación Avanzada</h3>
+                    <p class="text-slate-600 mb-4">Diseño transmedia y currículo contextualizado.</p>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>NotebookLM</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Diseño Transmedia</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Integración CNEB</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metodología de las Sesiones -->
+    <section id="metodologia" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Metodología de las Sesiones</h2>
+                <div class="h-1 w-20 bg-secondary mx-auto rounded-full mb-6"></div>
+                <p class="text-lg text-slate-600">Un enfoque secuencial y participativo diseñado para garantizar la asimilación y aplicación práctica de las herramientas de IA.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <!-- Conecting Line (hidden on mobile) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gray-200 -translate-y-1/2 z-0"></div>
+
+                <div class="step-card relative z-10 flex flex-col items-center text-center group cursor-default bg-white md:bg-transparent p-6 rounded-xl shadow-sm md:shadow-none border md:border-none border-gray-100">
+                    <div class="step-circle w-20 h-20 rounded-full bg-white border-4 border-primary-100 flex items-center justify-center text-primary-600 text-3xl shadow-md mb-4 group-hover:border-primary-600 group-hover:text-white">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">1. Conexión</h3>
+                    <p class="text-sm text-slate-600">Acercamiento al tema, rompiendo el hielo y conectando con la realidad del aula.</p>
+                </div>
+
+                <div class="step-card relative z-10 flex flex-col items-center text-center group cursor-default bg-white md:bg-transparent p-6 rounded-xl shadow-sm md:shadow-none border md:border-none border-gray-100">
+                    <div class="step-circle w-20 h-20 rounded-full bg-white border-4 border-primary-100 flex items-center justify-center text-primary-600 text-3xl shadow-md mb-4 group-hover:border-primary-600 group-hover:text-white">
+                        <i class="fa-regular fa-compass"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">2. Exploración</h3>
+                    <p class="text-sm text-slate-600">Descubrimiento guiado de las herramientas y plataformas de IA.</p>
+                </div>
+
+                <div class="step-card relative z-10 flex flex-col items-center text-center group cursor-default bg-white md:bg-transparent p-6 rounded-xl shadow-sm md:shadow-none border md:border-none border-gray-100">
+                    <div class="step-circle w-20 h-20 rounded-full bg-white border-4 border-primary-100 flex items-center justify-center text-primary-600 text-3xl shadow-md mb-4 group-hover:border-primary-600 group-hover:text-white">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">3. Laboratorio Creativo</h3>
+                    <p class="text-sm text-slate-600">Aplicación práctica y "manos a la obra" creando recursos educativos reales.</p>
+                </div>
+
+                <div class="step-card relative z-10 flex flex-col items-center text-center group cursor-default bg-white md:bg-transparent p-6 rounded-xl shadow-sm md:shadow-none border md:border-none border-gray-100">
+                    <div class="step-circle w-20 h-20 rounded-full bg-white border-4 border-primary-100 flex items-center justify-center text-primary-600 text-3xl shadow-md mb-4 group-hover:border-primary-600 group-hover:text-white">
+                        <i class="fa-solid fa-head-side-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">4. Meta-Reflexión</h3>
+                    <p class="text-sm text-slate-600">Análisis crítico de lo aprendido y cómo impacta en nuestro rol docente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- El ABC de la IA y Prompt Perfecto -->
+    <section id="abc" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">El ABC de la IA en el Aula</h2>
+                    <p class="text-lg text-slate-600 mb-8">La IA actúa como tu nuevo asistente personal. Para sacarle el máximo provecho, es fundamental conocer estos conceptos base.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition">
+                            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900">El "Cerebro" (Modelo de Lenguaje)</h4>
+                                <p class="text-slate-600 text-sm mt-1">Un sistema entrenado como asistente académico que ha leído toda la biblioteca y está listo para responder.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-500 flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-book-reader"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900">El "Aprendizaje" (Entrenamiento)</h4>
+                                <p class="text-slate-600 text-sm mt-1">El proceso donde la IA analiza millones de datos para aprender patrones, similar a un estudiante estudiando para un examen.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition">
+                            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-scroll"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900">La "Receta" (Algoritmo)</h4>
+                                <p class="text-slate-600 text-sm mt-1">La serie de instrucciones o "pesos" que la máquina sigue para resolver un problema.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition">
+                            <div class="w-12 h-12 rounded-full bg-purple-100 text-purple-500 flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-cloud-bolt"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900">La Alucinación (El "Error Creativo")</h4>
+                                <p class="text-slate-600 text-sm mt-1">Ocurre cuando la IA inventa datos que parecen reales pero son falsos; requiere siempre revisión crítica por parte del docente.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 rounded-3xl p-8 md:p-10 text-white shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-primary-600 rounded-full blur-3xl opacity-30 -mr-20 -mt-20"></div>
+                    
+                    <h3 class="text-2xl font-bold mb-8 relative z-10 flex items-center gap-3">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> La Fórmula del Prompt Perfecto
+                    </h3>
+                    
+                    <div class="space-y-6 relative z-10">
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-primary-600 font-bold flex items-center justify-center flex-shrink-0">1</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-primary-200">La Acción <span class="font-normal text-sm text-slate-300">(¿QUÉ debe hacer?)</span></h4>
+                                <p class="text-slate-400 text-sm mt-1">Define claramente el verbo: "Escribe", "Resume", "Traduce", "Genera".</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-primary-600 font-bold flex items-center justify-center flex-shrink-0">2</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-primary-200">El Tema <span class="font-normal text-sm text-slate-300">(¿SOBRE QUÉ?)</span></h4>
+                                <p class="text-slate-400 text-sm mt-1">Especifica el tema exacto: "sobre la fotosíntesis", "el ciclo del agua".</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-primary-600 font-bold flex items-center justify-center flex-shrink-0">3</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-primary-200">El Formato <span class="font-normal text-sm text-slate-300">(¿CÓMO lo quieres?)</span></h4>
+                                <p class="text-slate-400 text-sm mt-1">Detalla si lo necesitas en tabla, puntos, con tono divertido o formal.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-rose-500 font-bold flex items-center justify-center flex-shrink-0">4</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-rose-300">Las Restricciones <span class="font-normal text-sm text-slate-300">(¿QUÉ EVITAR?)</span></h4>
+                                <p class="text-slate-400 text-sm mt-1">Indica qué omitir: "evitar tecnicismos", "no usar pantallas ni videos".</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Herramientas Especializadas -->
+    <section id="herramientas" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary-600 font-bold uppercase tracking-wider text-sm">Más allá de ChatGPT</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mt-2 mb-4">Herramientas Especializadas para EBR</h2>
+                <div class="h-1 w-20 bg-primary-600 mx-auto rounded-full mb-6"></div>
+                <p class="text-lg text-slate-600">Exploramos herramientas más robustas adaptadas al contexto peruano, permitiendo una educación con sentido crítico y profundo.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                
+                <!-- GROK Card -->
+                <div class="bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-lg hover:shadow-xl transition-shadow flex flex-col">
+                    <div class="h-3 bg-black"></div>
+                    <div class="p-8 flex-grow">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-3xl font-black text-slate-900 tracking-tighter">Grok</h3>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-full border border-slate-200">La IA del "Ahora"</span>
+                        </div>
+                        <p class="text-slate-600 mb-6 font-medium">El Radar de la Realidad. Conexión con el Mundo Real.</p>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-satellite-dish text-blue-500 mt-1"></i>
+                                <span class="text-slate-700">Acceso a noticias en tiempo real para crear Situaciones Significativas actuales.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-map-location-dot text-blue-500 mt-1"></i>
+                                <span class="text-slate-700">Identifica noticias locales para conectar, por ejemplo, problemas matemáticos con el mercado de tu ciudad.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-ban text-rose-500 mt-1"></i>
+                                <span class="text-slate-700">Evita el contenido "genérico" y habla de lo que realmente vive el estudiante peruano.</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="mt-auto bg-rose-50 border border-rose-100 rounded-xl p-4 flex gap-4 items-start">
+                            <i class="fa-solid fa-triangle-exclamation text-rose-500 mt-1"></i>
+                            <div>
+                                <h4 class="text-sm font-bold text-rose-800">Nota Técnica: Límites de Uso</h4>
+                                <p class="text-xs text-rose-600 mt-1">Herramientas como Grok pueden alcanzar límites de mensajes en versiones gratuitas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google AI Studio Card -->
+                <div class="bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-lg hover:shadow-xl transition-shadow flex flex-col">
+                    <div class="h-3 bg-gradient-to-r from-blue-500 via-red-500 to-yellow-500"></div>
+                    <div class="p-8 flex-grow">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-3xl font-black text-slate-900 tracking-tighter">Google AI Studio</h3>
+                            <span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-full border border-blue-200">La IA de la "Profundidad"</span>
+                        </div>
+                        <p class="text-slate-600 mb-6 font-medium">Tu Cerebro Curricular. Análisis Multimodal Masivo.</p>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-file-pdf text-red-500 mt-1"></i>
+                                <span class="text-slate-700">Permite subir el <strong>Currículo Nacional (CNEB)</strong> completo, Programaciones y Unidades.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-microchip text-indigo-500 mt-1"></i>
+                                <span class="text-slate-700">Utiliza Gemini 1.5 Pro con capacidad para <strong>2M de tokens</strong> (aprox. 1.5 millones de palabras).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-bullseye text-green-500 mt-1"></i>
+                                <span class="text-slate-700">Asegura que los desempeños y capacidades sean los correctos, sin inventar nada.</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-auto bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <h4 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-sliders text-slate-500"></i> Configuración de Temperatura
+                            </h4>
+                            <div class="flex flex-col gap-2">
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="text-slate-500">Planificación Curricular (Precisión)</span>
+                                    <span class="font-mono bg-blue-100 text-blue-800 px-1 rounded">0.1 - 0.2</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-blue-600 h-1.5 rounded-full" style="width: 15%"></div>
+                                </div>
+                                <div class="flex justify-between items-center text-xs mt-2">
+                                    <span class="text-slate-500">Cuentos / Brainstorming (Creatividad)</span>
+                                    <span class="font-mono bg-amber-100 text-amber-800 px-1 rounded">0.8 - 1.0</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-amber-500 h-1.5 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Laboratorios Prácticos: Aplicaciones en la EBR Peruana -->
+    <section id="laboratorios" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Laboratorios Prácticos (EBR)</h2>
+                <div class="h-1 w-20 bg-primary-600 mx-auto rounded-full mb-6"></div>
+                <p class="text-lg text-slate-600">Aplicación real de las herramientas de IA adaptadas a los distintos niveles de la Educación Básica Regular Peruana.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Nivel Inicial -->
+                <div class="glass-card border-t-4 border-t-pink-500 rounded-xl p-8 hover:shadow-xl transition-shadow">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-pink-100 text-pink-500 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-shapes"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900">Nivel Inicial</h3>
+                    </div>
+                    <span class="inline-block px-3 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-full mb-4">Soporte Narrativo</span>
+                    <p class="text-slate-600 mb-4 text-sm">Utilización de <strong>Google AI Studio</strong> para crear cuentos infantiles contextualizados.</p>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex gap-2">
+                            <i class="fa-solid fa-caret-right text-pink-500 mt-0.5"></i>
+                            Creación de cuentos sobre fauna amazónica (ej. Sajino y Guacamayo en Madre de Dios).
+                        </li>
+                        <li class="flex gap-2">
+                            <i class="fa-solid fa-caret-right text-pink-500 mt-0.5"></i>
+                            Fidelidad a los lineamientos del MINEDU y enfoques transversales del CNEB.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Nivel Primaria -->
+                <div class="glass-card border-t-4 border-t-blue-500 rounded-xl p-8 hover:shadow-xl transition-shadow">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-500 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-child-reaching"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900">Nivel Primaria</h3>
+                    </div>
+                    <span class="inline-block px-3 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-full mb-4">Contextualización & Tutoría</span>
+                    <p class="text-slate-600 mb-4 text-sm">Uso de <strong>Grok</strong> y modelos generativos para vincular el aprendizaje al entorno inmediato.</p>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex gap-2">
+                            <i class="fa-solid fa-caret-right text-blue-500 mt-0.5"></i>
+                            Creación de problemas matemáticos basados en noticias actuales locales (ej. limpieza de mercados).
+                        </li>
+                        <li class="flex gap-2">
+                            <i class="fa-solid fa-caret-right text-blue-500 mt-0.5"></i>
+                            Elaboración de <em>Planes de Tutoría Integral</em> adaptados a contextos vulnerables (ref. Prompt Plan Tutoría.docx).
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Nivel Secundaria -->
+                <div class="glass-card border-t-4 border-t-emerald-500 rounded-xl p-8 hover:shadow-xl transition-shadow">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-500 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-microscope"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900">Nivel Secundaria</h3>
+                    </div>
+                    <span class="inline-block px-3 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-full mb-4">Pensamiento Crítico</span>
+                    <p class="text-slate-600 mb-4 text-sm">Enfoque <strong>Híbrido (Grok + AI Studio)</strong> para análisis profundo y planificación precisa.</p>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex gap-2">
+                            <i class="fa-solid fa-caret-right text-emerald-500 mt-0.5"></i>
+                            Diseño de Situaciones Significativas extrayendo textualmente competencias y desempeños del CNEB.
+                        </li>
+                        <li class="flex gap-2">
+                            <i class="fa-solid fa-caret-right text-emerald-500 mt-0.5"></i>
+                            Debates complejos cruzando noticias actuales (Grok) con informes técnicos oficiales (AI Studio).
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <!-- Documents Reference Banner -->
+            <div class="mt-12 bg-slate-100 rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <i class="fa-solid fa-folder-open text-3xl text-slate-400"></i>
+                    <div>
+                        <h4 class="font-bold text-slate-800">Recursos de Referencia Utilizados:</h4>
+                        <p class="text-sm text-slate-500">Documentos guía que fundamentan estos laboratorios.</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 justify-center md:justify-end">
+                    <span class="text-xs bg-white border border-gray-200 px-3 py-1 rounded shadow-sm text-slate-600"><i class="fa-regular fa-file-word mr-1"></i> Prompt Plan de Tutoría.docx</span>
+                    <span class="text-xs bg-white border border-gray-200 px-3 py-1 rounded shadow-sm text-slate-600"><i class="fa-regular fa-file-pdf mr-1"></i> Sesión 2_ Más allá de ChatGPT.pdf</span>
+                    <span class="text-xs bg-white border border-gray-200 px-3 py-1 rounded shadow-sm text-slate-600"><i class="fa-regular fa-file-word mr-1"></i> Guía Laboratorio Google AI Studio.docx</span>
+                    <span class="text-xs bg-white border border-gray-200 px-3 py-1 rounded shadow-sm text-slate-600"><i class="fa-regular fa-file-word mr-1"></i> Casos Reales EBR.docx</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section id="descargas" class="py-16 bg-blue-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-gray-900 mb-3">Materiales de esta capacitación</h2>
+            <p class="text-gray-600 mb-8">Descarga los archivos originales usados en esta sesión.</p>
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4 text-left">
+                <a href="materiales/Documento_Plan_de_Capacitación_IA_para_Docentes.png" download class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition flex items-center gap-3">
+                    <i class="fa-solid fa-file-image text-2xl text-purple-500"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900 text-sm">Documento del Plan</p>
+                        <p class="text-xs text-gray-500">Imagen (infografía)</p>
+                    </div>
+                </a>
+                <a href="materiales/Guía_de_Laboratorio__Google_AI_Studio_para_Docentes.docx" download class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition flex items-center gap-3">
+                    <i class="fa-solid fa-file-word text-2xl text-blue-600"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900 text-sm">Guía de Laboratorio</p>
+                        <p class="text-xs text-gray-500">Google AI Studio</p>
+                    </div>
+                </a>
+                <a href="materiales/Guía_de_Laboratorios__Casos_Reales_EBR_con_IA.docx" download class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition flex items-center gap-3">
+                    <i class="fa-solid fa-file-word text-2xl text-blue-600"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900 text-sm">Guía de Laboratorios</p>
+                        <p class="text-xs text-gray-500">Casos Reales EBR con IA</p>
+                    </div>
+                </a>
+                <a href="materiales/IA_Para_docentes.png" download class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition flex items-center gap-3">
+                    <i class="fa-solid fa-file-image text-2xl text-purple-500"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900 text-sm">IA para Docentes</p>
+                        <p class="text-xs text-gray-500">Imagen (infografía)</p>
+                    </div>
+                </a>
+                <a href="materiales/Image20260418201004.png" download class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition flex items-center gap-3">
+                    <i class="fa-solid fa-file-image text-2xl text-purple-500"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900 text-sm">Ejemplo de Prompt</p>
+                        <p class="text-xs text-gray-500">Imagen (captura)</p>
+                    </div>
+                </a>
+                <a href="materiales/Prompt_para_elaborar_un_Plan_de_Tutoría.docx" download class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition flex items-center gap-3">
+                    <i class="fa-solid fa-file-word text-2xl text-blue-600"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900 text-sm">Prompt de Tutoría</p>
+                        <p class="text-xs text-gray-500">Plan de Tutoría</p>
+                    </div>
+                </a>
+                <a href="materiales/Sesión_2__Más_allá_de_ChatGPT.pdf" download class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition flex items-center gap-3">
+                    <i class="fa-solid fa-file-pdf text-2xl text-red-500"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900 text-sm">Sesión 2</p>
+                        <p class="text-xs text-gray-500">Más allá de ChatGPT</p>
+                    </div>
+                </a>
+                <a href="materiales/Tríptico_Plan_de_Capacitación_IA_para_Docentes.png" download class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition flex items-center gap-3">
+                    <i class="fa-solid fa-file-image text-2xl text-purple-500"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900 text-sm">Tríptico</p>
+                        <p class="text-xs text-gray-500">Plan de Capacitación</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center items-center gap-3 mb-6">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary-600 to-secondary flex items-center justify-center text-white font-bold text-sm">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <span class="font-bold text-xl text-white tracking-tight">Educa<span class="text-primary-500">IA</span></span>
+            </div>
+            <p class="mb-6 max-w-md mx-auto text-sm">Empoderando a los docentes de la Educación Básica Regular con herramientas de Inteligencia Artificial para transformar el aula.</p>
+            
+            <div class="border-t border-slate-800 pt-8 mt-8 text-sm">
+                <p>&copy; 2026 Inteligencia Artificial para la Transformación Educativa. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Navigation Script -->
+    <script>
+        // Simple script to change navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+                nav.classList.replace('bg-transparent', 'bg-white/95');
+            } else {
+                nav.classList.remove('shadow-md');
+                // Keeps the glass effect even at top, but less pronounced
+            }
+        });
+    </script>
+</body>
+</html>

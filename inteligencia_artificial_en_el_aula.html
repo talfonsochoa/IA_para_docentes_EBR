@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA en el Aula: Guía Estratégica para Docentes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563eb', // Blue-600
+                        secondary: '#16a34a', // Green-600
+                        accent: '#f59e0b', // Amber-500
+                        dark: '#1e293b', // Slate-800
+                        light: '#f8fafc', // Slate-50
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-light text-dark font-sans leading-relaxed">
+
+    <a href="index.html" style="position:fixed;top:18px;left:18px;z-index:60;background:#2563eb;color:#fff;padding:9px 16px;border-radius:100px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.25);display:inline-flex;align-items:center;gap:8px;">
+        &larr; Inicio
+    </a>
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                <span class="font-bold text-xl tracking-tight text-dark">EduTech IA</span>
+            </div>
+            <nav class="hidden md:flex gap-6">
+                <a href="#notebooklm" class="text-gray-600 hover:text-primary font-medium transition-colors">NotebookLM</a>
+                <a href="#napkin" class="text-gray-600 hover:text-primary font-medium transition-colors">Napkin AI</a>
+                <a href="#gemini" class="text-gray-600 hover:text-primary font-medium transition-colors">Gemini</a>
+                <a href="#estrategias" class="text-gray-600 hover:text-primary font-medium transition-colors">Estrategias</a>
+            </nav>
+            <a href="#contacto" class="bg-primary text-white px-5 py-2 rounded-full font-medium hover:bg-blue-700 transition-colors hidden sm:block shadow-md">Comenzar</a>
+        </div>
+    </header>
+
+    <section class="relative bg-dark text-white overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://s39613.pcdn.co/wp-content/uploads/2025/06/iStock-2191030790-scaled.jpg" alt="IA en Educación" class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/90 to-transparent"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 fade-in">
+                <span class="inline-block py-1 px-3 rounded-full bg-blue-500/20 text-blue-300 font-semibold text-sm mb-4 border border-blue-500/30">Innovación Educativa</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">Inteligencia Artificial en el Aula</h1>
+                <p class="text-xl text-gray-300 mb-8 max-w-2xl">Guía Estratégica para Docentes de Inicial, Primaria y Secundaria. Descubre cómo NotebookLM, Napkin AI y Gemini Deep Research pueden transformar tu gestión pedagógica.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#ecosistema" class="bg-primary hover:bg-blue-600 text-white px-8 py-3 rounded-full font-semibold transition-all shadow-lg shadow-blue-500/30">Explorar Herramientas</a>
+                    <a href="#estrategias" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-3 rounded-full font-semibold transition-all">Ver Estrategias</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center fade-in" style="animation-delay: 0.2s;">
+                <img src="https://fsrinc.com/images/articles/aiinclassroom.jpg" alt="Profesor interactuando con estudiantes usando tecnología" class="rounded-2xl shadow-2xl border-4 border-white/10 transform rotate-2 hover:rotate-0 transition-transform duration-500 max-w-full h-auto">
+            </div>
+        </div>
+    </section>
+
+    <section id="notebooklm" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">NotebookLM: Tu Cerebro Digital</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Un asistente de investigación de Google que utiliza IA para ayudarte a interactuar con tus propios documentos curriculares y material didáctico.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 bg-blue-100 text-primary rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Privacidad Total</h3>
+                    <p class="text-gray-600">Solo aprende de las fuentes que tú subes (PDFs, URLs, Docs). Tus materiales educativos y planeaciones están seguros y no entrenan modelos públicos.</p>
+                </div>
+                
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 bg-green-100 text-secondary rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Cero Alucinaciones</h3>
+                    <p class="text-gray-600">Sus respuestas están "ancladas" estrictamente a tus materiales. Ideal para asegurar que la información generada corresponda exactamente a tu programa de estudio.</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 bg-amber-100 text-accent rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Ideal para Docentes</h3>
+                    <p class="text-gray-600">Organiza currículos complejos en segundos. Convierte cientos de páginas de normatividad o libros de texto en respuestas concretas a tus dudas pedagógicas.</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 rounded-3xl p-8 md:p-12 text-white shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-primary rounded-full blur-3xl opacity-20"></div>
+                <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 bg-secondary rounded-full blur-3xl opacity-20"></div>
+                
+                <h3 class="text-2xl md:text-3xl font-bold mb-10 text-center relative z-10">Potencia tu Gestión Curricular</h3>
+                
+                <div class="grid md:grid-cols-3 gap-8 relative z-10">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="bg-white/10 p-4 rounded-full mb-4">
+                           <svg class="w-10 h-10 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        </div>
+                        <h4 class="text-lg font-semibold mb-2">Curaduría de Fuentes</h4>
+                        <p class="text-gray-300 text-sm">Sube libros de texto, planes anuales o artículos y pregunta: <em>"¿Cómo adapto este tema para 5to grado?"</em></p>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="bg-white/10 p-4 rounded-full mb-4">
+                            <svg class="w-10 h-10 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        </div>
+                        <h4 class="text-lg font-semibold mb-2">Guías de Estudio</h4>
+                        <p class="text-gray-300 text-sm">Genera automáticamente cuestionarios, resúmenes y glosarios basados <strong>exactamente</strong> en lo que enseñaste.</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="bg-white/10 p-4 rounded-full mb-4">
+                            <svg class="w-10 h-10 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </div>
+                        <h4 class="text-lg font-semibold mb-2">Citas Directas</h4>
+                        <p class="text-gray-300 text-sm">Cada respuesta incluye citas a la página exacta de tus documentos subidos para verificar la información rápidamente.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-20 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://photos.peopleimages.com/picture/202210/2520834-university-headphones-and-students-writing-notes-while-listening-to-music-educational-podcast-or-radio-audio.-earphones-college-and-group-learning-studying-or-exam-preparation-with-phone-on-desk-fit_400_400.jpg" alt="Estudiante escuchando Audio Overview" class="rounded-2xl shadow-xl w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <span class="text-secondary font-bold tracking-wider uppercase text-sm mb-2 block">Función Estrella</span>
+                    <h3 class="text-3xl font-bold mb-4">Audio Overviews: El Podcast Escolar</h3>
+                    <p class="text-gray-600 mb-6 text-lg">Convierte tus materiales de lectura (textos densos, unidades completas) en una conversación dinámica tipo podcast entre dos voces de IA. Excelente herramienta para diversificar la enseñanza.</p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-500 mr-3 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <div>
+                                <strong class="text-dark block">Aprendizaje Auditivo:</strong>
+                                <span class="text-gray-600">Ideal para estudiantes que procesan mejor la información a través del sonido o tienen estilos de aprendizaje distintos.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-500 mr-3 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <div>
+                                <strong class="text-dark block">Resumen Rápido:</strong>
+                                <span class="text-gray-600">Los alumnos pueden repasar el tema clave del día camino a la escuela o mientras realizan otras actividades.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-500 mr-3 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <div>
+                                <strong class="text-dark block">Inclusión:</strong>
+                                <span class="text-gray-600">Una herramienta poderosa de accesibilidad para estudiantes con dificultades visuales, dislexia o problemas de lectura.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="napkin" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col-reverse md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <span class="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Diseño Visual</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">Napkin AI: Texto a Infografía</h2>
+                    <p class="text-lg text-gray-600 mb-6">Napkin AI elimina la barrera del diseño para el docente. Transforma instantáneamente explicaciones textuales aburridas en diagramas profesionales y claros.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex gap-4">
+                            <div class="bg-blue-100 p-3 rounded-lg text-primary shrink-0 h-min">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Diagramas Instantáneos</h4>
+                                <p class="text-gray-600 text-sm">Pega un texto sobre el ciclo del agua, la fotosíntesis o la revolución industrial y obtén un gráfico explicativo en segundos.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex gap-4">
+                            <div class="bg-green-100 p-3 rounded-lg text-secondary shrink-0 h-min">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Claridad Visual</h4>
+                                <p class="text-gray-600 text-sm">Ideal para explicar procesos complejos o líneas de tiempo en Primaria y Secundaria, ayudando a retener conceptos clave.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex gap-4">
+                            <div class="bg-amber-100 p-3 rounded-lg text-accent shrink-0 h-min">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Exportación Fácil</h4>
+                                <p class="text-gray-600 text-sm">Descarga los gráficos en alta resolución y úsalos directamente en tus diapositivas de clase, fichas impresas o plataforma virtual.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-white p-4 rounded-2xl shadow-xl">
+                        <img src="https://framerusercontent.com/images/BcIzwwt6xNzUzoqhqwYkJDslA4o.png?width=1684&height=1264" alt="Ejemplo de diagrama de Napkin AI sobre Aprendizaje Visual" class="rounded-xl w-full border border-gray-100">
+                        <p class="text-center text-sm text-gray-500 mt-3 font-medium">Ejemplo de estructuración visual generada por IA</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gemini" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">Gemini Deep Research: Experto a tu Lado</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Cuando necesitas ir más allá de una simple búsqueda. Gemini investiga a profundidad temas complejos para nutrir tus clases con datos actualizados y fuentes contrastadas.</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://preview.redd.it/new-deepresearch-bench-paper-evaluates-ai-agents-on-phd-v0-t6csm512br7f1.png?width=640&crop=smart&auto=webp&s=1d43d07c635f09f3d1b7caa5d23d696427bf8065" alt="Esquema de investigación profunda" class="rounded-2xl shadow-xl border border-gray-200">
+                </div>
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-bold mb-6">Investigación de Vanguardia</h3>
+                    <p class="text-gray-600 mb-6">A diferencia de una búsqueda tradicional, Deep Research analiza múltiples fuentes complejas, cruza información y genera reportes detallados con citas verificadas. Perfecto para preparar debates en secundaria o actualizarte en metodologías.</p>
+                    
+                    <div class="bg-blue-50 border-l-4 border-primary p-6 rounded-r-lg mb-8">
+                        <h4 class="font-bold text-dark mb-2">Comparativa de Eficiencia en Planificación</h4>
+                        <div class="space-y-3 mt-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium">Búsqueda Manual (Múltiples fuentes)</span>
+                                <span class="text-sm font-bold text-red-500">3-4 Horas</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-red-400 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-sm font-medium">Gemini Deep Research</span>
+                                <span class="text-sm font-bold text-green-600">10-15 Minutos</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 15%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="estrategias" class="py-20 bg-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-accent font-bold tracking-wider uppercase text-sm mb-2 block">Aplicación Práctica</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Estrategias por Nivel Educativo</h2>
+                <p class="text-lg text-gray-300 max-w-3xl mx-auto">Cómo adaptar estas tres poderosas herramientas según la edad y necesidades de tus estudiantes.</p>
+            </div>
+
+            <div class="overflow-x-auto bg-slate-800 rounded-2xl shadow-2xl border border-slate-700">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900">
+                            <th class="py-5 px-6 font-bold uppercase tracking-wider text-sm text-gray-300 border-b border-slate-700">Nivel Educativo</th>
+                            <th class="py-5 px-6 font-bold uppercase tracking-wider text-sm text-gray-300 border-b border-slate-700">Uso en NotebookLM</th>
+                            <th class="py-5 px-6 font-bold uppercase tracking-wider text-sm text-gray-300 border-b border-slate-700">Napkin AI & Gemini</th>
+                            <th class="py-5 px-6 font-bold uppercase tracking-wider text-sm text-gray-300 border-b border-slate-700">Beneficio Principal</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-700">
+                        <tr class="hover:bg-slate-700/50 transition-colors">
+                            <td class="py-5 px-6 font-semibold text-blue-400">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">🧸</span> Inicial
+                                </div>
+                            </td>
+                            <td class="py-5 px-6 text-gray-300 text-sm">Sintetizar cuentos largos y guías pedagógicas para crear propuestas de actividades sensoriales y juegos.</td>
+                            <td class="py-5 px-6 text-gray-300 text-sm"><strong>Napkin:</strong> Crear mapas visuales de rutinas. <br><strong>Gemini:</strong> Buscar ideas de juegos psicomotrices actualizados.</td>
+                            <td class="py-5 px-6">
+                                <span class="bg-green-900/50 text-green-400 py-1 px-3 rounded-full text-xs font-medium border border-green-800">Simplificación de teoría para padres</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-700/50 transition-colors">
+                            <td class="py-5 px-6 font-semibold text-amber-400">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">🎒</span> Primaria
+                                </div>
+                            </td>
+                            <td class="py-5 px-6 text-gray-300 text-sm">Generar analogías sencillas, cuestionarios adaptados y preguntas de comprensión sobre temas de ciencias o historia del libro de texto.</td>
+                            <td class="py-5 px-6 text-gray-300 text-sm"><strong>Napkin:</strong> Ilustrar ciclos naturales (agua, plantas). <br><strong>Gemini:</strong> Investigar datos curiosos para "ganchos" de clase.</td>
+                            <td class="py-5 px-6">
+                                <span class="bg-amber-900/50 text-amber-400 py-1 px-3 rounded-full text-xs font-medium border border-amber-800">Material didáctico personalizado</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-700/50 transition-colors">
+                            <td class="py-5 px-6 font-semibold text-purple-400">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">🔬</span> Secundaria
+                                </div>
+                            </td>
+                            <td class="py-5 px-6 text-gray-300 text-sm">Analizar múltiples fuentes históricas o papers científicos para preparar debates en clase o rubricas de evaluación complejas.</td>
+                            <td class="py-5 px-6 text-gray-300 text-sm"><strong>Napkin:</strong> Diagramar estructuras gramaticales o fórmulas. <br><strong>Gemini Deep:</strong> Reportes sobre geopolítica actual o avances tecnológicos.</td>
+                            <td class="py-5 px-6">
+                                <span class="bg-purple-900/50 text-purple-400 py-1 px-3 rounded-full text-xs font-medium border border-purple-800">Desarrollo de pensamiento crítico</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="ecosistema" class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">El Ecosistema del Docente Moderno</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Cómo integrar el flujo de trabajo para maximizar tu tiempo.</p>
+            </div>
+            
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Conecting line -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gradient-to-r from-blue-300 via-green-300 to-amber-300 transform -translate-y-1/2 z-0"></div>
+                
+                <div class="grid md:grid-cols-3 gap-8 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-blue-500 text-center relative">
+                        <div class="w-12 h-12 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold text-xl absolute -top-6 left-1/2 transform -translate-x-1/2 shadow-md">1</div>
+                        <h3 class="font-bold text-xl mb-3 mt-4">Investiga</h3>
+                        <p class="text-gray-600 text-sm mb-4">Usa <strong>Gemini Deep Research</strong> para recopilar lo último sobre un tema educativo o contenido disciplinar complejo.</p>
+                        <div class="text-blue-500">
+                            <svg class="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-green-500 text-center relative">
+                        <div class="w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center font-bold text-xl absolute -top-6 left-1/2 transform -translate-x-1/2 shadow-md">2</div>
+                        <h3 class="font-bold text-xl mb-3 mt-4">Estructura</h3>
+                        <p class="text-gray-600 text-sm mb-4">Usa <strong>NotebookLM</strong> para organizar esa info junto con tu plan de estudios y generar guías, cuestionarios y el Audio Overview.</p>
+                        <div class="text-green-500">
+                            <svg class="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-amber-500 text-center relative">
+                        <div class="w-12 h-12 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold text-xl absolute -top-6 left-1/2 transform -translate-x-1/2 shadow-md">3</div>
+                        <h3 class="font-bold text-xl mb-3 mt-4">Visualiza</h3>
+                        <p class="text-gray-600 text-sm mb-4">Usa <strong>Napkin AI</strong> para tomar los resúmenes de NotebookLM y crear los gráficos conceptuales que tus alumnos amarán.</p>
+                        <div class="text-amber-500">
+                            <svg class="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <img src="https://img.freepik.com/premium-photo/computer-classroom-concept-abstract-background_1029476-14045.jpg" alt="Aula moderna del futuro" class="rounded-3xl shadow-xl max-w-4xl mx-auto h-64 object-cover">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-primary text-white text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">¿Listo para empezar?</h2>
+            <p class="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">La IA no reemplaza al docente, potencia su humanidad al liberarlo de las tareas mecánicas para que pueda enfocarse en lo que realmente importa: <strong>conectar con sus estudiantes.</strong></p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-white text-primary px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors shadow-lg shadow-black/10 flex items-center justify-center gap-2">
+                    Comienza con NotebookLM hoy
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+                <button class="bg-blue-800 text-white border border-blue-700 px-8 py-4 rounded-full font-bold text-lg hover:bg-blue-900 transition-colors flex items-center justify-center gap-2">
+                    Sesión de Preguntas y Respuestas
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="descargas" class="py-16 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-gray-900 mb-3">Materiales de esta clase</h2>
+            <p class="text-gray-600 mb-8">Descarga los archivos originales usados en esta sesión.</p>
+            <div class="max-w-xs mx-auto">
+                <a href="materiales/IA_para_Docentes__Transformando_el_Aula.pptx" download class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition flex items-center gap-3">
+                    <span class="text-2xl">📊</span>
+                    <div>
+                        <p class="font-semibold text-gray-900 text-sm">Diapositivas</p>
+                        <p class="text-xs text-gray-500">IA para Docentes: Transformando el Aula</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <span class="font-bold text-lg text-white">EduTech IA</span>
+                </div>
+                <p class="text-sm">Guía Estratégica para Docentes &copy; 2026. Diseñado para potenciar la educación.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors">Guía de Privacidad</a>
+                    <a href="#" class="hover:text-white transition-colors">Términos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple smooth scrolling for anchor links is handled by Tailwind's scroll-smooth class on HTML tag
+        
+        // Add subtle reveal animations on scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                        entry.target.style.opacity = 1;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Select elements to animate
+            const animatedElements = document.querySelectorAll('section h2, section h3, .grid > div, table');
+            
+            animatedElements.forEach(el => {
+                el.style.opacity = 0;
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

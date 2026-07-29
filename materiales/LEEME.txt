@@ -1,0 +1,10 @@
+Coloca aquí tus archivos originales (PDF, PPTX, DOCX, XLSX, etc.)
+con el mismo nombre que aparece en los enlaces "href" de cada página HTML.
+
+Ejemplo: si en IA_para_docentes.html el enlace dice
+  href="materiales/00-inteligencia-artificial-para-docentes.pdf"
+entonces debes guardar tu archivo en esta carpeta con ese nombre exacto:
+  materiales/00-inteligencia-artificial-para-docentes.pdf
+
+Puedes renombrar los archivos o cambiar los nombres en el HTML,
+mientras ambos coincidan exactamente (mayúsculas, guiones, espacios).

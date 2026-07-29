@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller de IA: De la Investigación a la Creación Transmedia</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4F46E5', // Indigo 600
+                        secondary: '#9333EA', // Purple 600
+                        dark: '#111827', // Gray 900
+                        light: '#F3F4F6', // Gray 100
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for gradients and animations */
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .ai-chat-bubble {
+            border-radius: 1.5rem;
+            border-bottom-left-radius: 0.25rem;
+        }
+        .user-chat-bubble {
+            border-radius: 1.5rem;
+            border-bottom-right-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased selection:bg-purple-300 selection:text-purple-900">
+
+    <a href="index.html" style="position:fixed;top:18px;left:18px;z-index:60;background:#4F46E5;color:#fff;padding:9px 16px;border-radius:100px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.25);display:inline-flex;align-items:center;gap:8px;">
+        <i class="fa-solid fa-arrow-left"></i> Inicio
+    </a>
+
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <span class="font-bold text-xl text-dark tracking-tight">Edu<span class="text-primary">AI</span></span>
+                </div>
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-700">
+                        <i class="fa-solid fa-circle text-[8px] animate-pulse"></i>
+                        SÁBADO 18 DE ABRIL POR ZOOM
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-gradient border-b border-purple-100 py-16 lg:py-24 relative overflow-hidden">
+        <!-- Background decorations -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-indigo-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-dark mb-6 tracking-tight">
+                <span class="block">Notebook LM:</span>
+                <span class="bg-gradient-to-r from-primary to-secondary gradient-text block mt-2">De la investigación a la creación transmedia</span>
+            </h1>
+            <p class="mt-4 max-w-2xl text-xl text-gray-600 mx-auto">
+                Investigación profunda con <span class="font-semibold text-gray-800">Gemini</span> y Diagramas automáticos con <span class="font-semibold text-gray-800">Napkin</span>.
+            </p>
+            <div class="mt-10">
+                <div class="inline-block bg-white px-8 py-4 rounded-2xl shadow-xl border border-gray-100 transform -rotate-1 hover:rotate-0 transition-transform">
+                    <p class="text-2xl font-black text-gray-800 tracking-wider">
+                        <i class="fa-regular fa-calendar-check text-primary mr-2"></i>
+                        SÁBADO 18 DE ABRIL <span class="text-secondary">POR ZOOM</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Nuevas Herramientas del Taller</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tool 1 -->
+                <div class="bg-gray-50 rounded-3xl p-8 border border-gray-100 card-hover text-center group">
+                    <div class="w-20 h-20 mx-auto bg-blue-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-book-open-reader text-4xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Notebook LM</h3>
+                    <p class="text-blue-600 font-semibold mb-4 text-lg">Creación Transmedia</p>
+                    <p class="text-gray-600 text-sm">Convierte tus documentos en podcasts, resúmenes interactivos y guías de estudio personalizadas en segundos.</p>
+                </div>
+
+                <!-- Tool 2 -->
+                <div class="bg-gray-50 rounded-3xl p-8 border border-gray-100 card-hover text-center group">
+                    <div class="w-20 h-20 mx-auto bg-purple-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-sparkles text-4xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Gemini AI</h3>
+                    <p class="text-purple-600 font-semibold mb-4 text-lg">Investigación Profunda</p>
+                    <p class="text-gray-600 text-sm">Analiza grandes volúmenes de información, documentos curriculares y genera secuencias didácticas precisas.</p>
+                </div>
+
+                <!-- Tool 3 -->
+                <div class="bg-gray-50 rounded-3xl p-8 border border-gray-100 card-hover text-center group">
+                    <div class="w-20 h-20 mx-auto bg-indigo-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-project-diagram text-4xl text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Napkin AI</h3>
+                    <p class="text-indigo-600 font-semibold mb-4 text-lg">Diagramas Automáticos</p>
+                    <p class="text-gray-600 text-sm">Transforma tus textos e ideas pedagógicas en organizadores visuales, mapas mentales y flujogramas al instante.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex items-center justify-center mb-4">
+                <span class="bg-indigo-100 text-indigo-800 text-sm font-semibold px-4 py-1.5 rounded-full flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-left"></i> Repaso de la clase anterior
+                </span>
+            </div>
+            
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-2">GROK VS GOOGLE AI STUDIO</h2>
+            <p class="text-center text-gray-600 mb-12 uppercase tracking-widest text-sm font-medium">Herramientas clave para la planificación docente</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                
+                <!-- Grok Card -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+                    <div class="bg-gray-900 px-6 py-4 flex items-center justify-between">
+                        <h3 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <span class="text-3xl">X</span> Grok
+                        </h3>
+                        <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">IA del "AHORA"</span>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <h4 class="font-bold text-gray-900 mb-4 uppercase text-sm border-b pb-2">Puntos Clave</h4>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                                <span class="text-gray-700">Conecta con la <strong>realidad peruana hoy</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                                <span class="text-gray-700">Acceso a <strong>noticias en tiempo real</strong> para lecciones.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                                <span class="text-gray-700">Ideal para <strong>Situaciones Significativas</strong> actuales.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                                <span class="text-gray-700"><strong>Evita contenido 'genérico'</strong>, habla del estudiante.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                                <span class="text-gray-700">Ayuda a ver <strong>tendencias</strong> para proyectos de indagación.</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="bg-gray-50 rounded-xl p-5 border border-gray-100">
+                            <h4 class="font-bold text-gray-900 mb-3 text-sm">VENTAJAS PRÁCTICAS</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                                <div>
+                                    <i class="fa-regular fa-newspaper text-2xl text-blue-500 mb-2"></i>
+                                    <p class="text-xs font-semibold">Contextualización Inmediata</p>
+                                </div>
+                                <div>
+                                    <i class="fa-solid fa-brain text-2xl text-purple-500 mb-2"></i>
+                                    <p class="text-xs font-semibold">Aprendizaje Significativo</p>
+                                </div>
+                                <div>
+                                    <i class="fa-solid fa-map-location-dot text-2xl text-red-500 mb-2"></i>
+                                    <p class="text-xs font-semibold">Relevancia Local</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google AI Studio Card -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4 flex items-center justify-between">
+                        <h3 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <i class="fa-brands fa-google"></i> AI Studio
+                        </h3>
+                        <span class="bg-white/20 text-white text-xs px-3 py-1 rounded-full backdrop-blur-sm border border-white/30">IA de PROFUNDIDAD</span>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <h4 class="font-bold text-gray-900 mb-4 uppercase text-sm border-b pb-2">Puntos Clave</h4>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-blue-500 mt-1"></i>
+                                <span class="text-gray-700">Procesa el <strong>CNEB completo</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-blue-500 mt-1"></i>
+                                <span class="text-gray-700"><strong>Análisis Multimodal Masivo</strong> con Gemini 1.5 Pro.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-blue-500 mt-1"></i>
+                                <span class="text-gray-700">Capacidad para leer <strong>MILES DE ARCHIVOS</strong> a la vez.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-blue-500 mt-1"></i>
+                                <span class="text-gray-700">Asegura desempeños según <strong>NORMA PERUANA</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-blue-500 mt-1"></i>
+                                <span class="text-gray-700"><strong>Optimiza la planificación</strong> compleja y larga.</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="bg-blue-50 rounded-xl p-5 border border-blue-100">
+                            <h4 class="font-bold text-blue-900 mb-3 text-sm">VENTAJAS PRÁCTICAS</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                                <div>
+                                    <i class="fa-solid fa-bolt text-2xl text-yellow-500 mb-2"></i>
+                                    <p class="text-xs font-semibold text-blue-900">Planificación Eficiente</p>
+                                </div>
+                                <div>
+                                    <i class="fa-solid fa-layer-group text-2xl text-blue-600 mb-2"></i>
+                                    <p class="text-xs font-semibold text-blue-900">Profundidad Curricular</p>
+                                </div>
+                                <div>
+                                    <i class="fa-solid fa-user-graduate text-2xl text-purple-600 mb-2"></i>
+                                    <p class="text-xs font-semibold text-blue-900">Atención Personalizada</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 max-w-4xl mx-auto">
+                <div class="bg-white border-l-4 border-secondary p-6 rounded-r-2xl shadow-md relative">
+                    <i class="fa-solid fa-quote-left absolute top-4 left-4 text-gray-200 text-4xl -z-0"></i>
+                    <div class="relative z-10">
+                        <p class="text-lg md:text-xl text-gray-700 font-medium italic text-center">
+                            "La IA no reemplaza al docente, pero el docente que usa IA reemplazará al que no la usa."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900">¡Manos a la obra!</h2>
+                <p class="mt-4 text-lg text-gray-600">Ahora practicaremos lo aprendido. Elige tu caso y comparte en Padlet.</p>
+                <div class="w-24 h-1 bg-gray-300 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="space-y-16">
+                
+                <!-- CASO 1: GROK -->
+                <div class="bg-gray-50 rounded-3xl border border-gray-200 overflow-hidden shadow-sm">
+                    <div class="bg-gray-900 p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">
+                                <span class="text-gray-400 mr-2">CASO 1:</span> Grok
+                            </h3>
+                            <p class="text-gray-300">Tu Asistente de Actualidad Contextualizada</p>
+                        </div>
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-800 text-gray-300 border border-gray-700 text-sm font-medium">
+                            <i class="fa-solid fa-bullseye text-green-400"></i> IA del AHORA
+                        </span>
+                    </div>
+                    
+                    <div class="p-6 md:p-8 md:flex gap-8">
+                        <div class="md:w-1/3 mb-6 md:mb-0 space-y-6">
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Objetivo Pedagógico</h4>
+                                <p class="text-gray-700">Demostrar cómo la IA "del ahora" puede conectar temas abstractos del currículo con la realidad peruana inmediata.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Escenario</h4>
+                                <p class="text-gray-700 text-sm">Planificar una "Situación Significativa" para la próxima semana sobre "El cuidado de la salud y el entorno en la comunidad", pero que sea real y actual, no genérico.</p>
+                            </div>
+                            <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-xl">
+                                <h4 class="text-sm font-bold text-yellow-800 flex items-center gap-2 mb-2">
+                                    <i class="fa-solid fa-clipboard-list"></i> Tu Participación en Padlet
+                                </h4>
+                                <ul class="text-sm text-yellow-900 space-y-2 list-disc pl-4">
+                                    <li>Comparte el texto o noticia que Grok te proporcionó.</li>
+                                    <li>¿Te parece que la situación propuesta enganchará más a tus estudiantes? ¿Por qué?</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="md:w-2/3">
+                            <h4 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-rocket text-primary"></i> Tu Misión (Copia este Prompt)
+                            </h4>
+                            <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-inner relative group">
+                                <button onclick="copyToClipboard('prompt1')" class="absolute top-4 right-4 text-gray-400 hover:text-primary transition-colors" title="Copiar prompt">
+                                    <i class="fa-regular fa-copy text-xl"></i>
+                                </button>
+                                <p id="prompt1" class="text-gray-800 font-mono text-sm leading-relaxed pr-8 whitespace-pre-wrap">Actúa como un docente experimentado de [Nivel: Inicial/Primaria/Secundaria]. Usando noticias de ÚLTIMA HORA en Perú sobre [temática de tu interés, ej: clima/salud/economía], propón 3 breves ideas motivadoras para una Situación Significativa actual sobre el 'Cuidado de la salud'. Dame también 3 preguntas retadoras para mis estudiantes basadas en estas noticias.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CASO 2: GOOGLE AI STUDIO -->
+                <div class="bg-gray-50 rounded-3xl border border-gray-200 overflow-hidden shadow-sm">
+                    <div class="bg-gradient-to-r from-blue-700 to-indigo-800 p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">
+                                <span class="text-blue-200 mr-2">CASO 2:</span> Google AI Studio
+                            </h3>
+                            <p class="text-blue-100">Tu Aliado Multimodal para el CNEB</p>
+                        </div>
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 text-white border border-white/20 text-sm font-medium backdrop-blur-sm">
+                            <i class="fa-solid fa-bullseye text-blue-300"></i> IA de PROFUNDIDAD
+                        </span>
+                    </div>
+                    
+                    <div class="p-6 md:p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                            <div class="space-y-6">
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Objetivo Pedagógico</h4>
+                                    <p class="text-gray-700 text-sm">Demostrar la potencia de la IA para procesar archivos, trabajar con imágenes y asegurar alineación al CNEB (Curriculo Nacional).</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Escenario</h4>
+                                    <p class="text-gray-700 text-sm">Planificando para la competencia "Convive y participa...". Tienes un estudiante con dificultades en el recreo y necesitas actividades diferenciadas de refuerzo alineadas al CNEB.</p>
+                                </div>
+                                <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-xl">
+                                    <h4 class="text-sm font-bold text-yellow-800 flex items-center gap-2 mb-2">
+                                        <i class="fa-solid fa-clipboard-list"></i> Tu Participación en Padlet
+                                    </h4>
+                                    <ul class="text-sm text-yellow-900 space-y-2 list-disc pl-4">
+                                        <li>Comparte una captura de la respuesta de AI Studio.</li>
+                                        <li>¿Qué tan útil y preciso te parece el desglose que hizo la IA?</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="lg:col-span-2">
+                                <h4 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                                    <i class="fa-solid fa-image text-blue-600"></i> Tu Misión (Sube una imagen/PDF y usa este Prompt)
+                                </h4>
+                                <div class="bg-white border border-blue-200 rounded-2xl p-5 shadow-inner relative group mb-4">
+                                    <button onclick="copyToClipboard('prompt2')" class="absolute top-4 right-4 text-gray-400 hover:text-blue-600 transition-colors" title="Copiar prompt">
+                                        <i class="fa-regular fa-copy text-xl"></i>
+                                    </button>
+                                    <p id="prompt2" class="text-gray-800 font-mono text-sm leading-relaxed pr-8 whitespace-pre-wrap">Analiza esta imagen y el archivo adjunto. Soy un docente de [Tu Grado] en una escuela pública del estado peruano. Para la competencia 'Convive...', por favor, basándote profundamente en el CNEB, sugiéreme una secuencia de 2 actividades específicas y lúdicas para trabajar en el aula, diseñadas para identificar y mejorar la conducta en el recreo de un estudiante con dificultades de socialización. Asegúrate de citar explícitamente a qué desempeño del CNEB se alinea cada actividad. Eres un Especialista Pedagógico del Ministerio de Educación del Perú, experto en el CNEB y en el enfoque por competencias. Tu tarea es ayudar a docentes de EBR a planificar. Solo puedes proponer actividades, desempeños y capacidades que se encuentren textualmente en el documento PDF que he subido. Tu tono es profesional, alentador y conocedor de la realidad de las escuelas públicas y privadas del Perú.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ejemplo de Resultado -->
+                        <div class="bg-gray-100 rounded-2xl p-1 md:p-4 border border-gray-200">
+                            <h4 class="font-bold text-gray-700 mb-4 ml-2 text-sm uppercase tracking-wider">Ejemplo de Resultado en AI Studio</h4>
+                            
+                            <div class="bg-white rounded-xl shadow-sm p-4 md:p-6 space-y-4 text-sm md:text-base">
+                                <!-- AI Greeting -->
+                                <div class="flex gap-4">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                                            <i class="fa-solid fa-robot"></i>
+                                        </div>
+                                    </div>
+                                    <div class="bg-blue-50 ai-chat-bubble p-4 text-gray-800 w-full">
+                                        <p class="mb-2">Estimada colega de la I.E. Sagrado Corazón de Piura, es un gusto saludarte. Conozco muy bien el sector de Pachitea y el compromiso de las escuelas de niñas en nuestra región por formar ciudadanas líderes.</p>
+                                        <p>Entiendo que la socialización en el recreo puede ser un reto en primer grado, especialmente cuando aparecen conductas como "empujones o exclusión". Basado exclusivamente en el Plan de Tutoría Integral 2026 y alineándolo con la competencia <strong>"Convive y participa democráticamente en la búsqueda del bien común"</strong>, te propongo la siguiente secuencia:</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity 1 -->
+                                <div class="flex gap-4 ml-14">
+                                    <div class="bg-white border border-gray-200 ai-chat-bubble p-5 text-gray-800 w-full shadow-sm">
+                                        <h5 class="font-bold text-primary mb-2 text-lg"><i class="fa-solid fa-1 mr-2 text-sm"></i> Actividad 1: "Tejiendo nuestra red de amigas"</h5>
+                                        <p class="text-xs text-gray-500 mb-3">(Basada en la Actividad 3 del PDF: "Amigos de verdad")</p>
+                                        
+                                        <div class="space-y-2 mb-4">
+                                            <p><strong>Objetivo (Textual del PDF):</strong> "Practicar la cooperación y el respeto mutuo".</p>
+                                            <p><strong>Desempeño al que se alinea (pág. 2):</strong> Componente de "convivencia y respeto" de la competencia Convive y participa democráticamente.</p>
+                                        </div>
+                                        
+                                        <div class="bg-gray-50 p-3 rounded-lg border-l-4 border-primary">
+                                            <p class="font-semibold mb-1 text-sm">Desarrollo lúdico:</p>
+                                            <p class="text-sm">Utilizaremos la estrategia "La telaraña de la amistad". En un círculo de diálogo, entrega un "ovillo de lana" a la estudiante. Ella deberá decir algo positivo o agradecimiento (pág. 7) hacia una compañera y lanzarle el ovillo sin soltar la punta. Se forma una red física que simboliza conexión.</p>
+                                        </div>
+                                        
+                                        <p class="mt-3 text-sm text-green-700 bg-green-50 p-2 rounded inline-block"><i class="fa-solid fa-arrow-right mr-1"></i> <strong>Para el recreo:</strong> Reto de que la red "no se rompa en el patio" (sin exclusiones).</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity 2 -->
+                                <div class="flex gap-4 ml-14">
+                                    <div class="bg-white border border-gray-200 ai-chat-bubble p-5 text-gray-800 w-full shadow-sm">
+                                        <h5 class="font-bold text-secondary mb-2 text-lg"><i class="fa-solid fa-2 mr-2 text-sm"></i> Actividad 2: "Dramatizando nuestras palabras mágicas"</h5>
+                                        <p class="text-xs text-gray-500 mb-3">(Basada en la Actividad 5 del PDF: "El rincón de la paz")</p>
+                                        
+                                        <div class="space-y-2 mb-4">
+                                            <p><strong>Objetivo (Textual del PDF):</strong> "Usar palabras amables y estrategias simples para resolver diferencias".</p>
+                                            <p><strong>Desempeño al que se alinea (pág. 2):</strong> Capacidad de "resolución pacífica de conflictos".</p>
+                                        </div>
+                                        
+                                        <div class="bg-gray-50 p-3 rounded-lg border-l-4 border-secondary">
+                                            <p class="font-semibold mb-1 text-sm">Desarrollo lúdico:</p>
+                                            <p class="text-sm">Realizaremos una "Dramatización de conflictos cotidianos". Pide a la estudiante y a un grupo representar una escena común del recreo. En lugar de usar "empujones", deberán usar las "tarjetas de palabras mágicas" para pedir su turno. Toda la clase practica acudir al "Rincón de la Paz".</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Conclusion -->
+                                <div class="flex gap-4">
+                                     <div class="flex-shrink-0 opacity-0">
+                                        <div class="w-10 h-10"></div>
+                                    </div>
+                                    <div class="bg-yellow-50 border border-yellow-100 ai-chat-bubble p-4 text-gray-800 w-full">
+                                        <p class="font-semibold text-yellow-800 mb-1"><i class="fa-solid fa-lightbulb mr-2"></i>Sugerencia pedagógica adicional:</p>
+                                        <p class="text-sm">Te animo a usar el "Checklist visual" adaptado al recreo, donde la niña pueda marcar con un sticker cada vez que logre jugar sin incidentes. ¡Muchos éxitos con tus niñas del Sagrado Corazón! Juntos construimos una convivencia escolar más democrática.</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="descargas" class="py-16 bg-indigo-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-gray-900 mb-3">Materiales de este taller</h2>
+            <p class="text-gray-600 mb-8">Descarga los archivos originales usados en esta sesión.</p>
+            <div class="grid sm:grid-cols-3 gap-4 text-left">
+                <a href="materiales/CASO_2_GOOGLE_AI_STUDIO.docx" download class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition flex items-center gap-3">
+                    <i class="fa-solid fa-file-word text-2xl text-blue-600"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900 text-sm">Caso 2</p>
+                        <p class="text-xs text-gray-500">Google AI Studio</p>
+                    </div>
+                </a>
+                <a href="materiales/Grok_y_Google_AI_Studio.pdf" download class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition flex items-center gap-3">
+                    <i class="fa-solid fa-file-pdf text-2xl text-red-500"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900 text-sm">Grok y Google AI Studio</p>
+                        <p class="text-xs text-gray-500">Guía comparativa</p>
+                    </div>
+                </a>
+                <a href="materiales/Repaso.pptx" download class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition flex items-center gap-3">
+                    <i class="fa-solid fa-file-powerpoint text-2xl text-orange-500"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900 text-sm">Repaso</p>
+                        <p class="text-xs text-gray-500">Presentación del taller</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark py-8 text-center text-gray-400 border-t-4 border-primary">
+        <p class="mb-2">&copy; 2026 Taller de Capacitación Docente. Integración de IA en la Educación.</p>
+        <p class="text-sm">Herramientas: Notebook LM, Gemini AI, Napkin AI, Grok.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Custom message box function instead of alert()
+        function showMessage(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-5 right-5 bg-gray-900 text-white px-6 py-3 rounded-xl shadow-2xl z-50 transform translate-y-10 opacity-0 transition-all duration-300 flex items-center gap-3 border-l-4 border-green-500';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-green-400"></i> ${msg}`;
+            document.body.appendChild(toast);
+            
+            // Animate in
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 10);
+
+            // Animate out and remove
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Function to copy text to clipboard securely inside iframe context
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const textToCopy = element.innerText;
+            
+            // Try using modern clipboard API first
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    showMessage("¡Prompt copiado al portapapeles!");
+                }).catch(err => {
+                    fallbackCopyTextToClipboard(textToCopy);
+                });
+            } else {
+                // Fallback for non-secure contexts (like some iframes)
+                fallbackCopyTextToClipboard(textToCopy);
+            }
+        }
+
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            
+            // Avoid scrolling to bottom
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showMessage("¡Prompt copiado al portapapeles!");
+                } else {
+                    console.error('Fallback: Oops, unable to copy');
+                }
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+            }
+
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+</html>
